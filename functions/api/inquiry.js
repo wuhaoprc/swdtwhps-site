@@ -1,7 +1,8 @@
 // POST /api/inquiry —— 官网「提交工况」表单的接收端（Cloudflare Pages Functions）
 //
 // 环境变量（在 Pages 项目设置里配，不需要写进仓库）：
-//   INQUIRY_WEBHOOK       群机器人 webhook，支持飞书 / 企业微信 / 通用 JSON 端点
+//   INQUIRY_WEBHOOK       接收地址：飞书多维表格自动化 webhook（结构化落表）/ 群机器人（纯文本）
+//   INQUIRY_WEBHOOK_TOKEN 可选，多维表格开了「凭证校验」时填 Bearer token
 //   RESEND_API_KEY        可选，Resend 邮件 API Key
 //   INQUIRY_EMAIL_TO      可选，收件邮箱（多个用逗号分隔）
 //   INQUIRY_EMAIL_FROM    可选，发件地址（需在 Resend 里已验证过的域名）
@@ -72,18 +73,51 @@ function buildText(d) {
   return lines.filter(Boolean).join('\n');
 }
 
-async function postWebhook(url, text) {
+// 飞书多维表格「自动化 → 接收到 webhook 时」的地址，需要结构化 JSON 才能落成字段
+function isBaseAutomation(url) {
+  return /base\/automation|open-apis\/automation|automation\/webhook/i.test(url);
+}
+
+// 提交时间统一成北京时间字符串（飞书日期字段能直接解析，人看也不别扭）
+function shanghaiTime() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00');
+}
+
+// 多维表格字段名与本站字段的对应关系，键名即自动化里「第 1 步」可见的字段
+function buildRecord(d, text) {
+  return {
+    company: d.company,
+    person: d.person,
+    phone: d.phone,
+    email: d.email,
+    place: d.place,
+    capacity: d.capacity,
+    source: d.source,
+    use: d.use,
+    note: d.note,
+    ref: d.ref,
+    ts: shanghaiTime(),
+    ip: d.ip,
+    summary: text,                                                     // 便于存档的整段文本
+  };
+}
+
+async function postWebhook(url, text, d, token) {
   let payload;
-  if (/qyapi\.weixin\.qq\.com/.test(url)) {
+  if (isBaseAutomation(url)) {
+    payload = buildRecord(d, text);                                    // 飞书多维表格自动化 webhook
+  } else if (/qyapi\.weixin\.qq\.com/.test(url)) {
     payload = { msgtype: 'text', text: { content: text } };            // 企业微信群机器人
   } else if (/open\.(feishu|larksuite)\.(cn|larksuite\.com)|open\.larksuite/.test(url)) {
     payload = { msg_type: 'text', content: { text } };                 // 飞书自定义机器人
   } else {
     payload = { text };                                                // 通用端点
   }
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;                // 多维表格开了凭证校验时用
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(payload),
   });
   if (!res.ok) throw new Error('webhook ' + res.status);
@@ -172,7 +206,7 @@ export async function onRequest(context) {
   const errors = [];
 
   if (hook) {
-    try { results.webhook = await postWebhook(hook, text); } catch (e) { errors.push('webhook: ' + e.message); }
+    try { results.webhook = await postWebhook(hook, text, d, env.INQUIRY_WEBHOOK_TOKEN); } catch (e) { errors.push('webhook: ' + e.message); }
   }
   if (mailReady) {
     try { results.mail = await sendMail(env, d, text); } catch (e) { errors.push('mail: ' + e.message); }
