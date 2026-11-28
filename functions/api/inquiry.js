@@ -1,13 +1,14 @@
 // POST /api/inquiry —— 官网「提交工况」表单的接收端（Cloudflare Pages Functions）
 //
-// 环境变量（在 Pages 项目设置里配，不需要写进仓库）：
-//   INQUIRY_WEBHOOK       接收地址：飞书多维表格自动化 webhook（结构化落表）/ 群机器人（纯文本）
-//   INQUIRY_WEBHOOK_TOKEN 可选，多维表格开了「凭证校验」时填 Bearer token
-//   RESEND_API_KEY        可选，Resend 邮件 API Key
-//   INQUIRY_EMAIL_TO      可选，收件邮箱（多个用逗号分隔）
-//   INQUIRY_EMAIL_FROM    可选，发件地址（需在 Resend 里已验证过的域名）
+// 三条通道，互不依赖，任一成功即视为提交成功：
+//   env.DB（D1 数据库）  主通道：结构化落库，可用 /admin 口令后台查看、流转、导出
+//   INQUIRY_WEBHOOK      可选：飞书多维表格自动化 webhook（结构化落表）/ 群机器人（纯文本）
+//   INQUIRY_WEBHOOK_TOKEN 可选：多维表格开了「凭证校验」时填 Bearer token
+//   RESEND_API_KEY       可选：Resend 邮件 API Key
+//   INQUIRY_EMAIL_TO     可选：收件邮箱（多个用逗号分隔）
+//   INQUIRY_EMAIL_FROM   可选：发件地址（需在 Resend 里已验证过的域名）
 //
-// 两个都没配时返回 503 { error: 'not_configured' }，前端据此提示改用电话/邮箱。
+// 一个通道都没配时返回 503 { error: 'not_configured' }，前端据此提示改用电话/邮箱。
 // 本站不落库、不写 D1/KV：一条工况只做即时转发，减少个人信息留存面。
 
 const MAX = { company: 80, person: 40, phone: 40, email: 120, place: 80, capacity: 30, note: 800 };
@@ -197,13 +198,43 @@ export async function onRequest(context) {
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return json({ ok: false, error: 'bad_email' }, 400);
 
   const text = buildText(d);
+  const store = env.DB;
   const hook = env.INQUIRY_WEBHOOK;
   const mailReady = !!(env.RESEND_API_KEY && env.INQUIRY_EMAIL_TO);
 
-  if (!hook && !mailReady) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!store && !hook && !mailReady) return json({ ok: false, error: 'not_configured' }, 503);
 
-  const results = { webhook: false, mail: false };
+  const results = { db: false, webhook: false, mail: false };
   const errors = [];
+
+  // 主通道：落库。字段名固定，管理后台按这套列读取
+  if (store) {
+    try {
+      await store
+        .prepare(
+          'INSERT INTO inquiries (company, person, phone, email, place, capacity, source, purpose, note, ref, ip, ua, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        )
+        .bind(
+          d.company,
+          d.person,
+          d.phone,
+          d.email,
+          d.place,
+          d.capacity,
+          d.source,
+          d.use,
+          d.note,
+          d.ref,
+          d.ip,
+          one(request.headers.get('User-Agent'), 300),
+          shanghaiTime()
+        )
+        .run();
+      results.db = true;
+    } catch (e) {
+      errors.push('db: ' + e.message);
+    }
+  }
 
   if (hook) {
     try { results.webhook = await postWebhook(hook, text, d, env.INQUIRY_WEBHOOK_TOKEN); } catch (e) { errors.push('webhook: ' + e.message); }
@@ -212,6 +243,6 @@ export async function onRequest(context) {
     try { results.mail = await sendMail(env, d, text); } catch (e) { errors.push('mail: ' + e.message); }
   }
 
-  if (results.webhook || results.mail) return json({ ok: true, channels: results });
+  if (results.db || results.webhook || results.mail) return json({ ok: true, channels: results });
   return json({ ok: false, error: 'delivery_failed', detail: errors.join('; ').slice(0, 200) }, 502);
 }

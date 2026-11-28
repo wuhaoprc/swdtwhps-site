@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>工况线索后台 · 嘉元环境</title>
+<style>
+  :root{--ink:#071A2B;--ink2:#0E2A40;--line:#E3E9EF;--txt:#1B2A38;--sub:#6B7A88;--teal:#00C2A8;--paper:#F6F8FA}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--txt)}
+  .top{background:var(--ink);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .top h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.02em}
+  .top .meta{font-size:12px;color:#9FB3C2}
+  .wrap{max-width:1400px;margin:0 auto;padding:20px 24px 60px}
+  .gate{max-width:420px;margin:12vh auto 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+  .gate h2{margin:0 0 8px;font-size:18px}
+  .gate p{margin:0 0 18px;font-size:13px;color:var(--sub);line-height:1.7}
+  .gate input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:4px;font-size:14px;font-family:inherit}
+  .gate button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:4px;background:var(--teal);color:#04231F;font-weight:700;font-size:14px;cursor:pointer}
+  .gate .err{margin-top:12px;font-size:13px;color:#C0392B;min-height:18px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .bar input[type=search]{flex:1 1 240px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;font-size:13px;background:#fff}
+  .bar select{padding:9px 11px;border:1px solid var(--line);border-radius:4px;font-size:13px;background:#fff}
+  .bar button{padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:13px;cursor:pointer}
+  .bar button.primary{background:var(--ink2);color:#fff;border-color:var(--ink2)}
+  .bar .count{font-size:13px;color:var(--sub);margin-left:auto}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#F1F5F8;font-weight:600;font-size:12px;color:#44586A;white-space:nowrap;position:sticky;top:0}
+  td.num{color:var(--sub);white-space:nowrap}
+  td .note{max-width:280px;white-space:pre-wrap;word-break:break-word}
+  td a{color:#0B6E62}
+  select.st{padding:5px 8px;border:1px solid var(--line);border-radius:3px;font-size:12px;background:#fff}
+  .st-new{color:#0B6E62;font-weight:700}
+  .del{border:1px solid var(--line);background:#fff;color:#C0392B;border-radius:3px;padding:4px 8px;font-size:12px;cursor:pointer}
+  .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px;font-size:13px;color:var(--sub)}
+  .pager button{padding:7px 14px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer}
+  .pager button:disabled{opacity:.45;cursor:default}
+  .empty{padding:40px;text-align:center;color:var(--sub);font-size:13px;background:#fff;border-top:1px solid var(--line)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>工况线索后台 · 上海嘉元环境科技</h1>
+  <div class="meta">口令登录 · 数据存于本站自有数据库 · 不接入第三方</div>
+</div>
+
+<div class="gate" id="gate">
+  <h2>口令</h2>
+  <p>此处只能看到官网「提交工况」表单收到的线索。口令由站点管理员持有。</p>
+  <input id="key" type="password" placeholder="输入口令" autocomplete="off" autofocus>
+  <button id="enter">进入</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div class="wrap hidden" id="main">
+  <div class="bar">
+    <input id="q" type="search" placeholder="搜公司 / 联系人 / 电话 / 项目地">
+    <select id="status">
+      <option value="">全部状态</option>
+      <option value="new">新线索</option>
+      <option value="contacted">已联系</option>
+      <option value="quoted">已报价</option>
+      <option value="won">已成交</option>
+      <option value="invalid">无效</option>
+    </select>
+    <button class="primary" id="search">查询</button>
+    <button id="refresh">刷新</button>
+    <button id="csv">导出 CSV</button>
+    <button id="logout">退出</button>
+    <span class="count" id="count"></span>
+  </div>
+  <div style="overflow:auto;max-height:calc(100vh - 220px);background:#fff">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>提交时间</th><th>公司</th><th>联系人</th><th>电话</th><th>邮箱</th>
+          <th>项目地</th><th>水量 t/d</th><th>源水</th><th>用途</th><th>补充说明</th><th>来源页</th><th>状态</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty hidden" id="empty">还没有线索，或筛选没有命中。</div>
+  </div>
+  <div class="pager">
+    <button id="prev">上一页</button>
+    <span id="pageinfo"></span>
+    <button id="next">下一页</button>
+  </div>
+</div>
+
+<script>
+var KEY = '';
+var PAGE = 1;
+var SIZE = 30;
+var LAST = { total: 0, items: [] };
+
+function api(path, opt) {
+  opt = opt || {};
+  opt.headers = Object.assign({ 'X-Admin-Key': KEY, 'Content-Type': 'application/json' }, opt.headers || {});
+  return fetch(path, opt);
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function tfmt(s) {
+  if (!s) return '';
+  return s.replace('T', ' ').replace('+08:00', '').slice(0, 16);
+}
+
+function showGate(msg) {
+  document.getElementById('main').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+  document.getElementById('err').textContent = msg || '';
+}
+
+function render(data) {
+  LAST = data;
+  var tb = document.getElementById('rows');
+  tb.innerHTML = '';
+  var items = data.items || [];
+  document.getElementById('empty').classList.toggle('hidden', items.length > 0);
+  document.getElementById('count').textContent = '共 ' + data.total + ' 条';
+  var pages = Math.max(1, Math.ceil(data.total / SIZE));
+  document.getElementById('pageinfo').textContent = '第 ' + data.page + ' / ' + pages + ' 页';
+  document.getElementById('prev').disabled = data.page <= 1;
+  document.getElementById('next').disabled = data.page >= pages;
+
+  items.forEach(function (r) {
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="num">' + r.id + '</td>' +
+      '<td class="num">' + esc(tfmt(r.created_at)) + '</td>' +
+      '<td>' + esc(r.company) + '</td>' +
+      '<td>' + esc(r.person) + '</td>' +
+      '<td class="num">' + esc(r.phone) + '</td>' +
+      '<td>' + esc(r.email) + '</td>' +
+      '<td>' + esc(r.place) + '</td>' +
+      '<td class="num">' + esc(r.capacity) + '</td>' +
+      '<td>' + esc(r.source) + '</td>' +
+      '<td>' + esc(r.purpose) + '</td>' +
+      '<td><div class="note">' + esc(r.note) + '</div></td>' +
+      '<td>' + (r.ref ? '<a href="' + esc(r.ref) + '" target="_blank" rel="noopener noreferrer">来源页</a>' : '') + '</td>' +
+      '<td></td><td></td>';
+
+    var sel = document.createElement('select');
+    sel.className = 'st';
+    [['new', '新线索'], ['contacted', '已联系'], ['quoted', '已报价'], ['won', '已成交'], ['invalid', '无效']].forEach(function (o) {
+      var op = document.createElement('option');
+      op.value = o[0];
+      op.textContent = o[1];
+      if (r.status === o[0]) op.selected = true;
+      sel.appendChild(op);
+    });
+    sel.onchange = function () {
+      api('/api/admin', { method: 'POST', body: JSON.stringify({ id: r.id, status: sel.value }) }).then(function (res) {
+        if (res.status === 401) return showGate('口令已失效，请重新输入。');
+        load();
+      });
+    };
+    tr.children[12].appendChild(sel);
+
+    var btn = document.createElement('button');
+    btn.className = 'del';
+    btn.textContent = '删除';
+    btn.onclick = function () {
+      if (!confirm('删除第 ' + r.id + ' 条线索？此操作不可撤销。')) return;
+      api('/api/admin?id=' + r.id, { method: 'DELETE' }).then(function (res) {
+        if (res.status === 401) return showGate('口令已失效，请重新输入。');
+        load();
+      });
+    };
+    tr.children[13].appendChild(btn);
+    tb.appendChild(tr);
+  });
+}
+
+function load() {
+  var q = document.getElementById('q').value.trim();
+  var st = document.getElementById('status').value;
+  var url = '/api/admin?page=' + PAGE + '&size=' + SIZE;
+  if (q) url += '&q=' + encodeURIComponent(q);
+  if (st) url += '&status=' + st;
+  api(url)
+    .then(function (res) {
+      if (res.status === 401) return showGate('口令错误，或已更换。');
+      if (res.status === 429) return showGate('尝试次数过多，请 10 分钟后再试。');
+      if (res.status === 503) return showGate('后台尚未配置完成（缺少 ADMIN_TOKEN 或数据库绑定）。');
+      return res.json().then(function (d) {
+        if (!d.ok) return showGate('读取失败：' + (d.error || 'unknown'));
+        document.getElementById('gate').classList.add('hidden');
+        document.getElementById('main').classList.remove('hidden');
+        render(d);
+      });
+    })
+    .catch(function () { showGate('网络异常，请稍后重试。'); });
+}
+
+function csv() {
+  var q = document.getElementById('q').value.trim();
+  var st = document.getElementById('status').value;
+  var url = '/api/admin?page=1&size=100';
+  if (q) url += '&q=' + encodeURIComponent(q);
+  if (st) url += '&status=' + st;
+  var out = [];
+  var head = ['编号', '提交时间', '公司', '联系人', '电话', '邮箱', '项目地', '水量t/d', '源水', '用途', '补充说明', '来源页', '状态', '来源IP'];
+  out.push(head.join(','));
+  function q1(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  var chain = Promise.resolve();
+  var page = 1;
+  function step() {
+    return api(url.replace('page=1', 'page=' + page)).then(function (res) {
+      return res.json().then(function (d) {
+        (d.items || []).forEach(function (r) {
+          out.push([r.id, tfmt(r.created_at), r.company, r.person, r.phone, r.email, r.place, r.capacity, r.source, r.purpose, r.note, r.ref, r.status, r.ip].map(q1).join(','));
+        });
+        if (page * 100 < (d.total || 0)) { page++; return step(); }
+      });
+    });
+  }
+  step().then(function () {
+    var blob = new Blob(['\ufeff' + out.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '嘉元环境-工况线索-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+  });
+}
+
+document.getElementById('enter').onclick = function () {
+  var v = document.getElementById('key').value.trim();
+  if (!v) return;
+  KEY = v;
+  sessionStorage.setItem('jy_admin_key', v);
+  PAGE = 1;
+  load();
+};
+document.getElementById('key').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('enter').click(); });
+document.getElementById('search').onclick = function () { PAGE = 1; load(); };
+document.getElementById('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { PAGE = 1; load(); } });
+document.getElementById('status').onchange = function () { PAGE = 1; load(); };
+document.getElementById('refresh').onclick = function () { load(); };
+document.getElementById('csv').onclick = csv;
+document.getElementById('prev').onclick = function () { if (PAGE > 1) { PAGE--; load(); } };
+document.getElementById('next').onclick = function () { PAGE++; load(); };
+document.getElementById('logout').onclick = function () { sessionStorage.removeItem('jy_admin_key'); KEY = ''; showGate(''); };
+
+(function boot() {
+  var saved = sessionStorage.getItem('jy_admin_key');
+  if (saved) { KEY = saved; load(); }
+})();
+</script>
+</body>
+</html>

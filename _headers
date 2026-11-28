@@ -16,6 +16,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
 
+# ---------- 线索后台（/admin/） ----------
+/admin/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Frame-Options: DENY
+
 /assets/img/*
   Cache-Control: public, max-age=604800
 
