@@ -139,6 +139,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 .scen table td span{color:var(--mute);display:block;font-size:12.5px;margin-top:3px}
 .scen .tip{margin-top:22px;font-size:12.5px;color:var(--mute)}
 
+/* ---------- selection spec table (tech page) ---------- */
+.spec-t .spec-tip{margin-top:14px;font-size:12.5px;color:var(--mute);line-height:1.8}
+.spec-t table th,.spec-t table td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-t table th{width:23%;font-weight:600;color:var(--ink);font-size:13.5px}
+.spec-t table td{color:#40586B;font-size:13.5px;line-height:1.75}
+.spec-t table thead th{width:auto;font-size:12px;letter-spacing:.12em;color:var(--aqua-d);font-weight:500}
+.pcard a.foot{text-decoration:none}
+
+
 /* ---------- process ---------- */
 .steps{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
 .step{background:#fff;padding:22px 16px 24px}
@@ -526,6 +535,29 @@ body.is-home .top-phone{display:none}
           <div class="note">标「待核」的项需质量部门提供证书扫描件与有效期，未确认前不对外宣称已取证。</div>
         </div>
       </aside>
+    </div>
+    <div class="spec-t" style="margin-top:64px">
+      <div class="kicker">Selection Data</div>
+      <h2>选型速查：关键参数一页看全</h2>
+      <p class="lead">同一份数字用于问答、产品页与报价前核对，标「≥」为典型工况下限，最终按水质全分析确认。</p>
+      <table style="margin-top:24px">
+        <thead><tr><th>项目</th><th>取值 / 范围</th><th>适用说明</th></tr></thead>
+        <tbody>
+          <tr><td><b>单套规模</b></td><td>10–10,000 t/d</td><td>集装箱式 10–500 t/d，20/40 尺箱整机装；超出一套的规模靠多套并联。</td></tr>
+          <tr><td><b>系统回收率</b></td><td>海水 35–50%；苦咸水 70–85%</td><td>与源水含盐量、膜阵列与浓水排放条件相关，按水质全分析核算。</td></tr>
+          <tr><td><b>吨水电耗</b></td><td>海水 ≥4.5；苦咸水 ≥3.5 kWh/m³</td><td>含高压泵与能量回收装置，按项目水量核算后写入方案。</td></tr>
+          <tr><td><b>饮用水水质</b></td><td>GB 5749 生活饮用水卫生标准</td><td>淡化水经矿化与紫外消毒后执行，具体检测项按项目验收确定。</td></tr>
+          <tr><td><b>电子级超纯水</b></td><td>18.2 MΩ·cm（电子级水标准）</td><td>RO + EDI 末段精制，电阻率与 TOC 按行业验收口径检测。</td></tr>
+          <tr><td><b>锅炉补给水</b></td><td>按火电厂锅炉补给水与化学水标准（含 GB/T 12145）</td><td>按机组压力等级配置除盐与混床，控制导电率与硅含量。</td></tr>
+          <tr><td><b>标准交期</b></td><td>4–6 周</td><td>设备出厂，不含土建与现场安装。</td></tr>
+          <tr><td><b>质保与服务</b></td><td>整机质保 12 个月；线上 24 小时内响应</td><td>现场到场时限按项目距离与备件排期安排。</td></tr>
+          <tr><td><b>船级社认证</b></td><td>CCS / DNV 可按需申请</td><td>船用项目按船东与船级社要求配置，证书随船交付。</td></tr>
+          <tr><td><b>中水回用</b></td><td>分行业个性化定制</td><td>不设统一回收率，按回用水质与浓水去向逐项设计。</td></tr>
+          <tr><td><b>SDI 控制</b></td><td>按客户需求或满足超滤膜进水要求</td><td>预处理出水 SDI 与浊度写入运行手册，定期反洗与化学加强洗。</td></tr>
+          <tr><td><b>供货边界</b></td><td>设备与系统集成；EPC 不含土建</td><td>土建、厂房与外部管网由业主另行发包。</td></tr>
+        </tbody>
+      </table>
+      <p class="spec-tip">未列入本表的事项（现场到场时限、ISO/CE 证书编号、特殊水质指标）在方案阶段按项目提供，不预先承诺。</p>
     </div>
     <div style="margin-top:64px">
       <div class="kicker">Design Focus</div>

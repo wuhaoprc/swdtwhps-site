@@ -44,3 +44,6 @@
 # 语言首页只保留带斜杠的规范地址
 /tw               /tw/       301
 /en               /en/       301
+/products/marine-unit/ /products/marine-unit 301
+/products/container-swro/ /products/container-swro 301
+/products/upw-system/ /products/upw-system 301

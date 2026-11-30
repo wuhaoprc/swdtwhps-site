@@ -139,6 +139,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 .scen table td span{color:var(--mute);display:block;font-size:12.5px;margin-top:3px}
 .scen .tip{margin-top:22px;font-size:12.5px;color:var(--mute)}
 
+/* ---------- selection spec table (tech page) ---------- */
+.spec-t .spec-tip{margin-top:14px;font-size:12.5px;color:var(--mute);line-height:1.8}
+.spec-t table th,.spec-t table td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-t table th{width:23%;font-weight:600;color:var(--ink);font-size:13.5px}
+.spec-t table td{color:#40586B;font-size:13.5px;line-height:1.75}
+.spec-t table thead th{width:auto;font-size:12px;letter-spacing:.12em;color:var(--aqua-d);font-weight:500}
+.pcard a.foot{text-decoration:none}
+
+
 /* ---------- process ---------- */
 .steps{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
 .step{background:#fff;padding:22px 16px 24px}
@@ -529,6 +538,29 @@ body.is-home .top-phone{display:none}
           <div class="note">Items marked “to be verified” need a certificate scan and expiry date from our quality department; until confirmed we do not claim the certificate.</div>
         </div>
       </aside>
+    </div>
+    <div class="spec-t" style="margin-top:64px">
+      <div class="kicker">Selection Data</div>
+      <h2>Selection data at a glance</h2>
+      <p class="lead">The same figures serve the Q&A, product pages and pre-quotation checks. Values marked “≥” are typical lower bounds; final numbers follow a full water analysis.</p>
+      <table style="margin-top:24px">
+        <thead><tr><th>Item</th><th>Value / range</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><b>Unit capacity</b></td><td>10–10,000 t/d</td><td>Containerised units of 10–500 t/d ship complete in a 20 ft or 40 ft box; larger capacity is met by several units in parallel.</td></tr>
+          <tr><td><b>System recovery</b></td><td>Seawater 35–50%; brackish water 70–85%</td><td>Depends on feed salinity, membrane array and brine-disposal conditions; calculated from a full water analysis.</td></tr>
+          <tr><td><b>Specific energy</b></td><td>Seawater ≥4.5; brackish water ≥3.5 kWh/m³</td><td>Includes the high-pressure pump and energy recovery; calculated for the project flow and stated in the proposal.</td></tr>
+          <tr><td><b>Drinking-water quality</b></td><td>GB 5749, the national drinking-water standard</td><td>Applied after mineralisation and UV disinfection; the test list is fixed at project acceptance.</td></tr>
+          <tr><td><b>Electronic-grade ultrapure water</b></td><td>18.2 MΩ·cm to the electronic-grade water standard</td><td>Final polishing by RO + EDI; resistivity and TOC verified against industry acceptance criteria.</td></tr>
+          <tr><td><b>Boiler make-up</b></td><td>To power-station boiler make-up and chemical water standards, including GB/T 12145</td><td>Demineralisation and mixed-bed polishing are sized to the unit pressure class to hold conductivity and silica in range.</td></tr>
+          <tr><td><b>Standard lead time</b></td><td>4–6 weeks</td><td>Equipment ex-works; civil works and site installation excluded.</td></tr>
+          <tr><td><b>Warranty and support</b></td><td>12 months on the complete unit; online response within 24 hours</td><td>Site attendance is scheduled by distance and spare-parts availability.</td></tr>
+          <tr><td><b>Class society certification</b></td><td>CCS / DNV on request</td><td>Configured to owner and class-society requirements; certificates delivered with the vessel.</td></tr>
+          <tr><td><b>Water reuse</b></td><td>Customised per industry</td><td>No single recovery figure; each case is designed around reuse quality and brine destination.</td></tr>
+          <tr><td><b>SDI control</b></td><td>Set by customer requirement or UF feed limits</td><td>Pretreatment SDI and turbidity are written into the O&M manual, with scheduled backwash and chemically enhanced cleaning.</td></tr>
+          <tr><td><b>Supply scope</b></td><td>Equipment and system integration; EPC excludes civil works</td><td>Civil works, buildings and external piping are contracted separately by the owner.</td></tr>
+        </tbody>
+      </table>
+      <p class="spec-tip">Items not listed here — site attendance time, ISO/CE certificate numbers, special water-quality targets — are provided per project at proposal stage and are not promised in advance.</p>
     </div>
     <div style="margin-top:64px">
       <div class="kicker">Design Focus</div>
