@@ -400,13 +400,12 @@ body.is-home .top-phone{display:none}
 }
 </style>
 <style>
-/* 语言切换（下拉，避免英文页露出中文） */
-.lang{display:inline-flex;align-items:center}
-.langsel{appearance:none;-webkit-appearance:none;padding:5px 26px 5px 9px;font-size:12px;line-height:1.2;
-  color:var(--ink);border:1px solid var(--line);border-radius:3px;background:#fff;cursor:pointer;
-  background-image:linear-gradient(45deg,transparent 50%,#7C93A3 50%),linear-gradient(135deg,#7C93A3 50%,transparent 50%);
-  background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-.langsel:hover{border-color:#cbd6df}
+/* 语言切换：三个小按钮 */
+.lang{display:inline-flex;align-items:center;gap:4px}
+.lang a{display:inline-block;padding:5px 9px;font-size:12px;line-height:1;letter-spacing:.02em;
+  color:#5A7186;text-decoration:none;border:1px solid var(--line);border-radius:3px;background:#fff}
+.lang a:hover{color:#14242F;border-color:#cbd6df}
+.lang a.on{background:#14242F;color:#fff;border-color:#14242F;font-weight:700}
 .d-lang{margin-right:10px}
 .m-lang{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:900px){.d-lang{display:none}}
@@ -441,12 +440,10 @@ body.is-home .top-phone{display:none}
       <a href="/en/about" data-nav="about">About</a>
       <a href="/en/news" data-nav="news">News</a>
     </nav>
-    <div class="lang d-lang">
-        <select class="langsel" aria-label="Language" onchange="location.href=this.value">
-          <option value="/about">简体中文</option>
-          <option value="/tw/about">繁體中文</option>
-          <option value="/en/about" selected>English</option>
-        </select>
+    <div class="lang d-lang" role="group" aria-label="Language">
+        <a href="/about" hreflang="zh-Hans" title="Simplified Chinese">简</a>
+        <a href="/tw/about" hreflang="zh-Hant" title="Traditional Chinese">繁</a>
+        <a href="/en/about" class="on" hreflang="en" title="English">EN</a>
       </div>
       <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/en/contact">Get a proposal</a>
@@ -454,12 +451,10 @@ body.is-home .top-phone{display:none}
     </div>
   </div>
   <div class="drawer-nav" id="drawerNav">
-    <div class="lang m-lang">
-      <select class="langsel" aria-label="Language" onchange="location.href=this.value">
-        <option value="/about">简体中文</option>
-          <option value="/tw/about">繁體中文</option>
-          <option value="/en/about" selected>English</option>
-      </select>
+    <div class="lang m-lang" role="group" aria-label="Language">
+      <a href="/about" hreflang="zh-Hans" title="Simplified Chinese">简</a>
+        <a href="/tw/about" hreflang="zh-Hant" title="Traditional Chinese">繁</a>
+        <a href="/en/about" class="on" hreflang="en" title="English">EN</a>
     </div>
     <a href="/en/solutions">Solutions</a>
     <a href="/en/products">Products</a>
