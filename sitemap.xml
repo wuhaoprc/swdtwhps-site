@@ -19,6 +19,48 @@
   <url><loc>https://swdtwhps.dpdns.org/products/upw-system</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://swdtwhps.dpdns.org/tw/products/upw-system</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://swdtwhps.dpdns.org/en/products/upw-system</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/land-swro</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/land-swro</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/land-swro</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/turnkey-plant</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/turnkey-plant</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/turnkey-plant</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/industrial-ro-edi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/industrial-ro-edi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/industrial-ro-edi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/power-plant-water</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/power-plant-water</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/power-plant-water</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/softening-filtration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/softening-filtration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/softening-filtration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/uv-mineral</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/uv-mineral</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/uv-mineral</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/water-reuse</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/water-reuse</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/water-reuse</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/liquid-concentration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/liquid-concentration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/liquid-concentration</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/products/portable-emergency</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/products/portable-emergency</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/products/portable-emergency</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/solutions/marine-ship</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/solutions/marine-ship</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/solutions/marine-ship</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/solutions/island-coastal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/solutions/island-coastal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/solutions/island-coastal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/solutions/industrial-manufacturing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/solutions/industrial-manufacturing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/solutions/industrial-manufacturing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/solutions/municipal-water</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/solutions/municipal-water</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/solutions/municipal-water</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/solutions/oilfield-remote</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/tw/solutions/oilfield-remote</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://swdtwhps.dpdns.org/en/solutions/oilfield-remote</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://swdtwhps.dpdns.org/tw/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://swdtwhps.dpdns.org/tw/solutions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://swdtwhps.dpdns.org/tw/products</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
