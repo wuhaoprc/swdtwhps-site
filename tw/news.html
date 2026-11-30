@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -412,6 +412,7 @@ body.is-home .top-phone{display:none}
 @media(max-width:900px){.d-lang{display:none}}
 @media(min-width:901px){.m-lang{display:none}}
 </style>
+<meta name="google" content="notranslate">
 </head>
 <body>
 <script>document.body.className=((location.pathname==='/'||location.pathname==='/tw/'||location.pathname==='/tw'||/\/index\.html$/.test(location.pathname))?'is-home':'');if(location.hash&&location.hash.indexOf('#/')===0){var n=location.hash.slice(2).split('?')[0]||'home';var ok=['home','solutions','products','cases','tech','about','news','contact','privacy','credits'];if(ok.indexOf(n)>-1){location.replace(n==='home'?'/tw':'/tw/'+n);}}</script>
@@ -769,5 +770,6 @@ body.is-home .top-phone{display:none}
   route();
 })();
 </script>
+<script>document.body&&document.body.classList.add("notranslate");</script>
 </body>
 </html>
