@@ -1,11 +1,46 @@
 # 带 .html 的地址统一 301 到干净路径，避免同一内容两个 URL
 /index.html        /        301
 /solutions.html    /solutions 301
-/products.html     /products  301
-/cases.html        /cases     301
-/tech.html         /tech      301
-/about.html        /about     301
-/news.html         /news      301
-/contact.html      /contact   301
-/privacy.html      /privacy   301
-/credits.html      /credits   301
+/products.html    /products  301
+/cases.html       /cases     301
+/tech.html        /tech      301
+/about.html       /about     301
+/news.html        /news      301
+/contact.html     /contact   301
+/privacy.html     /privacy   301
+/credits.html     /credits   301
+
+# 尾部斜杠归一：内页只保留一个规范地址（canonical 不带斜杠）
+/solutions/       /solutions 301
+/products/        /products  301
+/cases/           /cases     301
+/tech/            /tech      301
+/about/           /about     301
+/news/            /news      301
+/contact/         /contact   301
+/privacy/         /privacy   301
+/credits/         /credits   301
+
+/tw/solutions/    /tw/solutions 301
+/tw/products/     /tw/products  301
+/tw/cases/        /tw/cases     301
+/tw/tech/         /tw/tech      301
+/tw/about/        /tw/about     301
+/tw/news/         /tw/news      301
+/tw/contact/      /tw/contact   301
+/tw/privacy/      /tw/privacy   301
+/tw/credits/      /tw/credits   301
+
+/en/solutions/    /en/solutions 301
+/en/products/     /en/products  301
+/en/cases/        /en/cases     301
+/en/tech/         /en/tech      301
+/en/about/        /en/about     301
+/en/news/         /en/news      301
+/en/contact/      /en/contact   301
+/en/privacy/      /en/privacy   301
+/en/credits/      /en/credits   301
+
+# 语言首页只保留带斜杠的规范地址
+/tw               /tw/       301
+/en               /en/       301

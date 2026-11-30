@@ -86,7 +86,7 @@ export async function onRequest(context) {
 
     const total = await env.DB.prepare('SELECT COUNT(*) AS n FROM inquiries' + sql).bind(...args).first('n');
     const rows = await env.DB.prepare(
-      'SELECT id, company, person, phone, email, place, capacity, source, purpose, note, ref, ip, ua, status, created_at FROM inquiries' +
+      'SELECT id, company, person, phone, email, place, capacity, source, purpose, note, ref, utm_source, utm_medium, utm_campaign, ip, ua, status, created_at FROM inquiries' +
         sql +
         ' ORDER BY id DESC LIMIT ? OFFSET ?'
     )

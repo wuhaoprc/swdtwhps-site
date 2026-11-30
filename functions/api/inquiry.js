@@ -67,6 +67,9 @@ function buildText(d) {
     d.source ? `源水：${d.source}` : '',
     d.use ? `用途：${d.use}` : '',
     d.note ? `补充：${d.note}` : '',
+    (d.utm_source || d.utm_medium || d.utm_campaign)
+      ? `渠道：${[d.utm_source, d.utm_medium, d.utm_campaign].filter(Boolean).join(' / ')}`
+      : '',
     `来源页：${d.ref}`,
     `时间：${d.ts}（UTC）`,
     `IP：${d.ip}`,
@@ -189,6 +192,9 @@ export async function onRequest(context) {
     use: one(raw.use, 40),
     note: clip(raw.note, MAX.note),
     ref: one(raw.ref, 200),
+    utm_source: one(raw.utm_source, 60),
+    utm_medium: one(raw.utm_medium, 60),
+    utm_campaign: one(raw.utm_campaign, 60),
     ts: one(raw.ts, 40),
     ip: clientIp(request),
   };
@@ -212,7 +218,7 @@ export async function onRequest(context) {
     try {
       await store
         .prepare(
-          'INSERT INTO inquiries (company, person, phone, email, place, capacity, source, purpose, note, ref, ip, ua, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+          'INSERT INTO inquiries (company, person, phone, email, place, capacity, source, purpose, note, ref, utm_source, utm_medium, utm_campaign, ip, ua, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         )
         .bind(
           d.company,
@@ -225,6 +231,9 @@ export async function onRequest(context) {
           d.use,
           d.note,
           d.ref,
+          d.utm_source,
+          d.utm_medium,
+          d.utm_campaign,
           d.ip,
           one(request.headers.get('User-Agent'), 300),
           shanghaiTime()

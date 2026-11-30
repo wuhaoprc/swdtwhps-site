@@ -23,6 +23,14 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=2">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Shanghai Jiayuan Environmental Technology">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="上海嘉元環境科技 · 海水淡化與工業純水系統">
+<meta name="twitter:description" content="海水與苦鹹水淡化、電子級水、工業純水與超純水、鍋爐補給水、中水回用：從優化設計到製造、施工與運維的一整套水系統。">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="全天候工程場景 · 工程案例 · 嘉元環境">
 <meta property="og:description" content="極地號破冰船、深地塔科 1 井、斐濟 15 t/d、288 t/d 純水、6,000 t/d 洗砂等真實項目，覆蓋海洋、油氣、工業與市政場景。">
 <style>
@@ -692,8 +700,26 @@ body.is-home .top-phone{display:none}
     var inqDefault = inqMsg ? inqMsg.textContent : '';
     function say(text, cls){ if(inqMsg){ inqMsg.textContent = text; inqMsg.className = cls || ''; } }
 
+    /* 渠道參數：落地頁帶 utm_source/medium/campaign 時記入會話，隨詢盤一併提交，
+       解決"只看到 direct"的問題；不帶參數的老鏈接照常提交，字段爲空 */
+    function utm(){
+      var keys = ['utm_source','utm_medium','utm_campaign'], o = {};
+      try{ o = JSON.parse(sessionStorage.getItem('jy_utm') || '{}') || {}; }catch(err){ o = {}; }
+      var q = location.search.replace(/^\?/, '').split('&');
+      for(var i = 0; i < q.length; i++){
+        var eq = q[i].indexOf('=');
+        if(eq < 0) continue;
+        var k = q[i].slice(0, eq), v = '';
+        try{ v = decodeURIComponent(q[i].slice(eq + 1)); }catch(err){ v = ''; }
+        if(keys.indexOf(k) >= 0 && v) o[k] = v.slice(0, 60);
+      }
+      if(Object.keys(o).length){ try{ sessionStorage.setItem('jy_utm', JSON.stringify(o)); }catch(err){} }
+      return o;
+    }
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      var u = utm();
       var d = {
         company: form.company.value.trim(),
         person: form.person.value.trim(),
@@ -706,6 +732,9 @@ body.is-home .top-phone{display:none}
         note: form.note.value.trim(),
         website: form.website ? form.website.value : '',
         ref: location.href,
+        utm_source: u.utm_source || '',
+        utm_medium: u.utm_medium || '',
+        utm_campaign: u.utm_campaign || '',
         ts: new Date().toISOString()
       };
       if(!d.company || !d.person || !d.phone){
