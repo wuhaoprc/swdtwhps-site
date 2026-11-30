@@ -557,6 +557,103 @@ body.is-home .top-phone{display:none}
       </div>
       <a class="btn btn-line btn-sm" href="/tw/contact">諮詢運維服務</a>
     </div>
+
+    <style>
+    .qa-wrap{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+    .qa-wrap h2{font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+    .qa-wrap .lead{font-size:13px;color:#5A7186;line-height:1.75;margin-bottom:22px}
+    .qa-grp{margin-top:24px}
+    .qa-grp h3{font-size:14.5px;color:#0E2C46;font-weight:700;margin-bottom:10px}
+    .qa{border:1px solid var(--line);border-radius:4px;background:#fff;margin-bottom:8px}
+    .qa summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:13.5px;color:#14242F;
+      display:flex;gap:10px;align-items:flex-start}
+    .qa summary::-webkit-details-marker{display:none}
+    .qa summary::before{content:"Q";color:#0E9C90;font-weight:800;font-size:12px;line-height:1.9;flex:0 0 auto}
+    .qa p{padding:0 16px 14px 44px;font-size:13px;line-height:1.8;color:#3D5468}
+    .qa[open]{border-color:#cddde6}
+    </style>
+
+    <div class="qa-wrap">
+      <h2>選型問答</h2>
+      <p class="lead">下面按產品線列出採購最常問的問題，答案與產品規格同源；具體參數以項目工況確認為準。</p>
+
+      <div class="qa-grp">
+        <h3>船用海水淡化裝置（5–50 t/d）</h3>
+        <details class="qa"><summary>船用海水淡化裝置一般做多大？</summary><p>5–50 t/d，按船員人數與日用水定額選型；超過 50 t/d 建議雙機並聯或改用陸用機型。</p></details>
+        <details class="qa"><summary>船上用電緊張，噸水耗電多少？</summary><p>海水源 ≥4.5 kWh/m³（回收率 35–50%）；回收率越高電耗越高，選型時按船上發電機餘量反算日產水量。</p></details>
+        <details class="qa"><summary>能不能配船級社認證？</summary><p>可以，CCS 與 DNV 均可按需申請；認證周期另計，通常長於 4–6 周的設備交期。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>集裝箱式苦鹹水淡化裝置（10–500 t/d）</h3>
+        <details class="qa"><summary>集裝箱式能做到多大？</summary><p>10–500 t/d，整機裝 20/40 尺箱，免土建；超過 500 t/d 建議多箱並聯或轉陸用鋼結構。</p></details>
+        <details class="qa"><summary>苦鹹水的回收率和電耗是多少？</summary><p>回收率 70–85%，噸水電耗 ≥3.5 kWh/m³；含鹽量越高、回收率越高，膜更換頻率同步上升。</p></details>
+        <details class="qa"><summary>現場要做哪些準備？</summary><p>只需平整基礎、進水與電源接口，到場接管即用；PLC 加遠程監控支持無人值守，設備交期 4–6 周。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>電子級超純水（UPW）系統（18.2 MΩ·cm）</h3>
+        <details class="qa"><summary>18.2 MΩ·cm 是怎麼做出來的？</summary><p>二級 RO 加 EDI 打底，再經拋光混牀、TOC-UV 與終端超濾精處理，執行電子級水標準。</p></details>
+        <details class="qa"><summary>適用哪些行業，進水有什麼要求？</summary><p>半導體、面板、光伏；進水按你的源水報告核定，硬度或有機物偏高時前置軟化與活性炭。</p></details>
+        <details class="qa"><summary>和普通工業純水系統差在哪？</summary><p>工業純水做到 18.2 MΩ·cm 即可交付；UPW 還要控 TOC、顆粒與細菌，末端必須循環供水。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>陸用海水淡化系統（50–5,000 t/d）</h3>
+        <details class="qa"><summary>陸用系統能做到多大規模？</summary><p>50–5,000 t/d，單套上限 10,000 t/d；更大按多套並聯，取水與濃水排放一併設計。</p></details>
+        <details class="qa"><summary>濃水怎麼處理？</summary><p>海水回收率 35–50%，一半以上進水變成濃水；需配套排海擴散或再利用方案，排海須過環評。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>海水淡化廠成套設備（5,000 t/d 以上）</h3>
+        <details class="qa"><summary>成套廠站交付到哪一步？</summary><p>取水—預處理—RO—供水的全流程，含設計與調試；土建及取水構築物不在範圍內，由業主或總包承擔。</p></details>
+        <details class="qa"><summary>規模與電耗怎麼定？</summary><p>單套 5,000–10,000 t/d，噸水 ≥4.5 kWh/m³（海水，回收率 35–50%）；超出靠多套並聯。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>工業純水與超純水系統（RO + EDI）</h3>
+        <details class="qa"><summary>源水是自來水，回收率和電耗多少？</summary><p>回收率 70–85%，噸水電耗 ≥3.5 kWh/m³；硬度偏高時前置軟化，避免 EDI 結垢。</p></details>
+        <details class="qa"><summary>後期擴產怎麼辦？</summary><p>模塊化配置，加模塊擴容不動主體；標準交期 4–6 周出廠。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>電廠與鍋爐補給水系統</h3>
+        <details class="qa"><summary>執行什麼水質標準？</summary><p>按全部火力發電廠的鍋爐補給水與化學水標準執行（含 GB/T 12145 等），並按機組壓力等級配置一級除鹽加混牀。</p></details>
+        <details class="qa"><summary>爲什麼不直接用 RO 出水？</summary><p>RO 出水仍含微量鹽與硅，高壓鍋爐會結垢、汽輪機積鹽，須再經除鹽與混牀把導電率壓到標準以內。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>軟化與多介質過濾</h3>
+        <details class="qa"><summary>目標 SDI 定多少？</summary><p>按客戶需求或後端超濾膜進水要求設定，通常先滿足超濾膜進水，再保護 RO。</p></details>
+        <details class="qa"><summary>什麼源水必須配？</summary><p>高硬度地下水、地表水、中水回用進水；海水取水一般配多介質加超濾。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>紫外消毒與礦化裝置</h3>
+        <details class="qa"><summary>淡化水爲什麼還要礦化？</summary><p>RO 產水礦化度極低、pH 偏酸且無緩衝能力，直接飲用口感差並腐蝕管網；礦化後口感與管材兼容性都回到正常。</p></details>
+        <details class="qa"><summary>紫外裝在哪一段？</summary><p>終端消毒用低壓高強紫外；大流量或高劑量場合用中壓紫外，劑量按水質與流量核定。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>中水回用與零排放系統</h3>
+        <details class="qa"><summary>回用率能到多少？</summary><p>分行業個性化定製，不設統一值：洗砂、漂染的漂洗水回用比例較高，電鍍需分質回收。</p></details>
+        <details class="qa"><summary>零排放一定要蒸發嗎？</summary><p>不一定，先用 RO 與濃水再濃縮把水量減下來，最後少量濃水才進蒸發或委外處置。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>液體濃縮與海水提濃</h3>
+        <details class="qa"><summary>減量能做到多少？</summary><p>物料體積減量 30–70%，取決於滲透壓與膜通量衰減；海水提濃可作爲製鹽、提溴、提鎂的前置段。</p></details>
+        <details class="qa"><summary>和普通 RO 有什麼不同？</summary><p>高壓濃縮膜對結垢與有機物更敏感，前置預處理與清洗策略要求更高，一般先按物料做小試。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>便攜與應急供水裝置（2–10 t/d）</h3>
+        <details class="qa"><summary>應急供水能做到多大？</summary><p>2–10 t/d，拖車或手提形態，到場接管即出水；超過 10 t/d 改用集裝箱式。</p></details>
+        <details class="qa"><summary>現場沒有穩定電怎麼辦？</summary><p>配發電機或光伏供電，噸水電耗 ≥3.5（苦鹹水）或 ≥4.5（海水）kWh/m³；應急可協調優先排產。</p></details>
+      </div>
+    </div>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"船用海水淡化裝置一般做多大？","acceptedAnswer":{"@type":"Answer","text":"5–50 t/d，按船員人數與日用水定額選型；超過 50 t/d 建議雙機並聯或改用陸用機型。"}},{"@type":"Question","name":"船上用電緊張，噸水耗電多少？","acceptedAnswer":{"@type":"Answer","text":"海水源 ≥4.5 kWh/m³（回收率 35–50%）；回收率越高電耗越高，選型時按船上發電機餘量反算日產水量。"}},{"@type":"Question","name":"能不能配船級社認證？","acceptedAnswer":{"@type":"Answer","text":"可以，CCS 與 DNV 均可按需申請；認證周期另計，通常長於 4–6 周的設備交期。"}},{"@type":"Question","name":"集裝箱式能做到多大？","acceptedAnswer":{"@type":"Answer","text":"10–500 t/d，整機裝 20/40 尺箱，免土建；超過 500 t/d 建議多箱並聯或轉陸用鋼結構。"}},{"@type":"Question","name":"苦鹹水的回收率和電耗是多少？","acceptedAnswer":{"@type":"Answer","text":"回收率 70–85%，噸水電耗 ≥3.5 kWh/m³；含鹽量越高、回收率越高，膜更換頻率同步上升。"}},{"@type":"Question","name":"現場要做哪些準備？","acceptedAnswer":{"@type":"Answer","text":"只需平整基礎、進水與電源接口，到場接管即用；PLC 加遠程監控支持無人值守，設備交期 4–6 周。"}},{"@type":"Question","name":"18.2 MΩ·cm 是怎麼做出來的？","acceptedAnswer":{"@type":"Answer","text":"二級 RO 加 EDI 打底，再經拋光混牀、TOC-UV 與終端超濾精處理，執行電子級水標準。"}},{"@type":"Question","name":"適用哪些行業，進水有什麼要求？","acceptedAnswer":{"@type":"Answer","text":"半導體、面板、光伏；進水按你的源水報告核定，硬度或有機物偏高時前置軟化與活性炭。"}},{"@type":"Question","name":"和普通工業純水系統差在哪？","acceptedAnswer":{"@type":"Answer","text":"工業純水做到 18.2 MΩ·cm 即可交付；UPW 還要控 TOC、顆粒與細菌，末端必須循環供水。"}},{"@type":"Question","name":"陸用系統能做到多大規模？","acceptedAnswer":{"@type":"Answer","text":"50–5,000 t/d，單套上限 10,000 t/d；更大按多套並聯，取水與濃水排放一併設計。"}},{"@type":"Question","name":"濃水怎麼處理？","acceptedAnswer":{"@type":"Answer","text":"海水回收率 35–50%，一半以上進水變成濃水；需配套排海擴散或再利用方案，排海須過環評。"}},{"@type":"Question","name":"成套廠站交付到哪一步？","acceptedAnswer":{"@type":"Answer","text":"取水—預處理—RO—供水的全流程，含設計與調試；土建及取水構築物不在範圍內，由業主或總包承擔。"}},{"@type":"Question","name":"規模與電耗怎麼定？","acceptedAnswer":{"@type":"Answer","text":"單套 5,000–10,000 t/d，噸水 ≥4.5 kWh/m³（海水，回收率 35–50%）；超出靠多套並聯。"}},{"@type":"Question","name":"源水是自來水，回收率和電耗多少？","acceptedAnswer":{"@type":"Answer","text":"回收率 70–85%，噸水電耗 ≥3.5 kWh/m³；硬度偏高時前置軟化，避免 EDI 結垢。"}},{"@type":"Question","name":"後期擴產怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"模塊化配置，加模塊擴容不動主體；標準交期 4–6 周出廠。"}},{"@type":"Question","name":"執行什麼水質標準？","acceptedAnswer":{"@type":"Answer","text":"按全部火力發電廠的鍋爐補給水與化學水標準執行（含 GB/T 12145 等），並按機組壓力等級配置一級除鹽加混牀。"}},{"@type":"Question","name":"爲什麼不直接用 RO 出水？","acceptedAnswer":{"@type":"Answer","text":"RO 出水仍含微量鹽與硅，高壓鍋爐會結垢、汽輪機積鹽，須再經除鹽與混牀把導電率壓到標準以內。"}},{"@type":"Question","name":"目標 SDI 定多少？","acceptedAnswer":{"@type":"Answer","text":"按客戶需求或後端超濾膜進水要求設定，通常先滿足超濾膜進水，再保護 RO。"}},{"@type":"Question","name":"什麼源水必須配？","acceptedAnswer":{"@type":"Answer","text":"高硬度地下水、地表水、中水回用進水；海水取水一般配多介質加超濾。"}},{"@type":"Question","name":"淡化水爲什麼還要礦化？","acceptedAnswer":{"@type":"Answer","text":"RO 產水礦化度極低、pH 偏酸且無緩衝能力，直接飲用口感差並腐蝕管網；礦化後口感與管材兼容性都回到正常。"}},{"@type":"Question","name":"紫外裝在哪一段？","acceptedAnswer":{"@type":"Answer","text":"終端消毒用低壓高強紫外；大流量或高劑量場合用中壓紫外，劑量按水質與流量核定。"}},{"@type":"Question","name":"回用率能到多少？","acceptedAnswer":{"@type":"Answer","text":"分行業個性化定製，不設統一值：洗砂、漂染的漂洗水回用比例較高，電鍍需分質回收。"}},{"@type":"Question","name":"零排放一定要蒸發嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定，先用 RO 與濃水再濃縮把水量減下來，最後少量濃水才進蒸發或委外處置。"}},{"@type":"Question","name":"減量能做到多少？","acceptedAnswer":{"@type":"Answer","text":"物料體積減量 30–70%，取決於滲透壓與膜通量衰減；海水提濃可作爲製鹽、提溴、提鎂的前置段。"}},{"@type":"Question","name":"和普通 RO 有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"高壓濃縮膜對結垢與有機物更敏感，前置預處理與清洗策略要求更高，一般先按物料做小試。"}},{"@type":"Question","name":"應急供水能做到多大？","acceptedAnswer":{"@type":"Answer","text":"2–10 t/d，拖車或手提形態，到場接管即出水；超過 10 t/d 改用集裝箱式。"}},{"@type":"Question","name":"現場沒有穩定電怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"配發電機或光伏供電，噸水電耗 ≥3.5（苦鹹水）或 ≥4.5（海水）kWh/m³；應急可協調優先排產。"}}]}</script>
   </div>
 </section>
 </main>

@@ -556,6 +556,103 @@ body.is-home .top-phone{display:none}
       </div>
       <a class="btn btn-line btn-sm" href="/contact">咨询运维服务</a>
     </div>
+
+    <style>
+    .qa-wrap{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+    .qa-wrap h2{font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+    .qa-wrap .lead{font-size:13px;color:#5A7186;line-height:1.75;margin-bottom:22px}
+    .qa-grp{margin-top:24px}
+    .qa-grp h3{font-size:14.5px;color:#0E2C46;font-weight:700;margin-bottom:10px}
+    .qa{border:1px solid var(--line);border-radius:4px;background:#fff;margin-bottom:8px}
+    .qa summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:13.5px;color:#14242F;
+      display:flex;gap:10px;align-items:flex-start}
+    .qa summary::-webkit-details-marker{display:none}
+    .qa summary::before{content:"Q";color:#0E9C90;font-weight:800;font-size:12px;line-height:1.9;flex:0 0 auto}
+    .qa p{padding:0 16px 14px 44px;font-size:13px;line-height:1.8;color:#3D5468}
+    .qa[open]{border-color:#cddde6}
+    </style>
+
+    <div class="qa-wrap">
+      <h2>选型问答</h2>
+      <p class="lead">下面按产品线列出采购最常问的问题，答案与产品规格同源；具体参数以项目工况确认为准。</p>
+
+      <div class="qa-grp">
+        <h3>船用海水淡化装置（5–50 t/d）</h3>
+        <details class="qa"><summary>船用海水淡化装置一般做多大？</summary><p>5–50 t/d，按船员人数与日用水定额选型；超过 50 t/d 建议双机并联或改用陆用机型。</p></details>
+        <details class="qa"><summary>船上用电紧张，吨水耗电多少？</summary><p>海水源 ≥4.5 kWh/m³（回收率 35–50%）；回收率越高电耗越高，选型时按船上发电机余量反算日产水量。</p></details>
+        <details class="qa"><summary>能不能配船级社认证？</summary><p>可以，CCS 与 DNV 均可按需申请；认证周期另计，通常长于 4–6 周的设备交期。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>集装箱式苦咸水淡化装置（10–500 t/d）</h3>
+        <details class="qa"><summary>集装箱式能做到多大？</summary><p>10–500 t/d，整机装 20/40 尺箱，免土建；超过 500 t/d 建议多箱并联或转陆用钢结构。</p></details>
+        <details class="qa"><summary>苦咸水的回收率和电耗是多少？</summary><p>回收率 70–85%，吨水电耗 ≥3.5 kWh/m³；含盐量越高、回收率越高，膜更换频率同步上升。</p></details>
+        <details class="qa"><summary>现场要做哪些准备？</summary><p>只需平整基础、进水与电源接口，到场接管即用；PLC 加远程监控支持无人值守，设备交期 4–6 周。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>电子级超纯水（UPW）系统（18.2 MΩ·cm）</h3>
+        <details class="qa"><summary>18.2 MΩ·cm 是怎么做出来的？</summary><p>二级 RO 加 EDI 打底，再经抛光混床、TOC-UV 与终端超滤精处理，执行电子级水标准。</p></details>
+        <details class="qa"><summary>适用哪些行业，进水有什么要求？</summary><p>半导体、面板、光伏；进水按你的源水报告核定，硬度或有机物偏高时前置软化与活性炭。</p></details>
+        <details class="qa"><summary>和普通工业纯水系统差在哪？</summary><p>工业纯水做到 18.2 MΩ·cm 即可交付；UPW 还要控 TOC、颗粒与细菌，末端必须循环供水。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>陆用海水淡化系统（50–5,000 t/d）</h3>
+        <details class="qa"><summary>陆用系统能做到多大规模？</summary><p>50–5,000 t/d，单套上限 10,000 t/d；更大按多套并联，取水与浓水排放一并设计。</p></details>
+        <details class="qa"><summary>浓水怎么处理？</summary><p>海水回收率 35–50%，一半以上进水变成浓水；需配套排海扩散或再利用方案，排海须过环评。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>海水淡化厂成套设备（5,000 t/d 以上）</h3>
+        <details class="qa"><summary>成套厂站交付到哪一步？</summary><p>取水—预处理—RO—供水的全流程，含设计与调试；土建及取水构筑物不在范围内，由业主或总包承担。</p></details>
+        <details class="qa"><summary>规模与电耗怎么定？</summary><p>单套 5,000–10,000 t/d，吨水 ≥4.5 kWh/m³（海水，回收率 35–50%）；超出靠多套并联。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>工业纯水与超纯水系统（RO + EDI）</h3>
+        <details class="qa"><summary>源水是自来水，回收率和电耗多少？</summary><p>回收率 70–85%，吨水电耗 ≥3.5 kWh/m³；硬度偏高时前置软化，避免 EDI 结垢。</p></details>
+        <details class="qa"><summary>后期扩产怎么办？</summary><p>模块化配置，加模块扩容不动主体；标准交期 4–6 周出厂。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>电厂与锅炉补给水系统</h3>
+        <details class="qa"><summary>执行什么水质标准？</summary><p>按全部火力发电厂的锅炉补给水与化学水标准执行（含 GB/T 12145 等），并按机组压力等级配置一级除盐加混床。</p></details>
+        <details class="qa"><summary>为什么不直接用 RO 出水？</summary><p>RO 出水仍含微量盐与硅，高压锅炉会结垢、汽轮机积盐，须再经除盐与混床把导电率压到标准以内。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>软化与多介质过滤</h3>
+        <details class="qa"><summary>目标 SDI 定多少？</summary><p>按客户需求或后端超滤膜进水要求设定，通常先满足超滤膜进水，再保护 RO。</p></details>
+        <details class="qa"><summary>什么源水必须配？</summary><p>高硬度地下水、地表水、中水回用进水；海水取水一般配多介质加超滤。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>紫外消毒与矿化装置</h3>
+        <details class="qa"><summary>淡化水为什么还要矿化？</summary><p>RO 产水矿化度极低、pH 偏酸且无缓冲能力，直接饮用口感差并腐蚀管网；矿化后口感与管材兼容性都回到正常。</p></details>
+        <details class="qa"><summary>紫外装在哪一段？</summary><p>终端消毒用低压高强紫外；大流量或高剂量场合用中压紫外，剂量按水质与流量核定。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>中水回用与零排放系统</h3>
+        <details class="qa"><summary>回用率能到多少？</summary><p>分行业个性化定制，不设统一值：洗砂、漂染的漂洗水回用比例较高，电镀需分质回收。</p></details>
+        <details class="qa"><summary>零排放一定要蒸发吗？</summary><p>不一定，先用 RO 与浓水再浓缩把水量减下来，最后少量浓水才进蒸发或委外处置。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>液体浓缩与海水提浓</h3>
+        <details class="qa"><summary>减量能做到多少？</summary><p>物料体积减量 30–70%，取决于渗透压与膜通量衰减；海水提浓可作为制盐、提溴、提镁的前置段。</p></details>
+        <details class="qa"><summary>和普通 RO 有什么不同？</summary><p>高压浓缩膜对结垢与有机物更敏感，前置预处理与清洗策略要求更高，一般先按物料做小试。</p></details>
+      </div>
+
+      <div class="qa-grp">
+        <h3>便携与应急供水装置（2–10 t/d）</h3>
+        <details class="qa"><summary>应急供水能做到多大？</summary><p>2–10 t/d，拖车或手提形态，到场接管即出水；超过 10 t/d 改用集装箱式。</p></details>
+        <details class="qa"><summary>现场没有稳定电怎么办？</summary><p>配发电机或光伏供电，吨水电耗 ≥3.5（苦咸水）或 ≥4.5（海水）kWh/m³；应急可协调优先排产。</p></details>
+      </div>
+    </div>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"船用海水淡化装置一般做多大？","acceptedAnswer":{"@type":"Answer","text":"5–50 t/d，按船员人数与日用水定额选型；超过 50 t/d 建议双机并联或改用陆用机型。"}},{"@type":"Question","name":"船上用电紧张，吨水耗电多少？","acceptedAnswer":{"@type":"Answer","text":"海水源 ≥4.5 kWh/m³（回收率 35–50%）；回收率越高电耗越高，选型时按船上发电机余量反算日产水量。"}},{"@type":"Question","name":"能不能配船级社认证？","acceptedAnswer":{"@type":"Answer","text":"可以，CCS 与 DNV 均可按需申请；认证周期另计，通常长于 4–6 周的设备交期。"}},{"@type":"Question","name":"集装箱式能做到多大？","acceptedAnswer":{"@type":"Answer","text":"10–500 t/d，整机装 20/40 尺箱，免土建；超过 500 t/d 建议多箱并联或转陆用钢结构。"}},{"@type":"Question","name":"苦咸水的回收率和电耗是多少？","acceptedAnswer":{"@type":"Answer","text":"回收率 70–85%，吨水电耗 ≥3.5 kWh/m³；含盐量越高、回收率越高，膜更换频率同步上升。"}},{"@type":"Question","name":"现场要做哪些准备？","acceptedAnswer":{"@type":"Answer","text":"只需平整基础、进水与电源接口，到场接管即用；PLC 加远程监控支持无人值守，设备交期 4–6 周。"}},{"@type":"Question","name":"18.2 MΩ·cm 是怎么做出来的？","acceptedAnswer":{"@type":"Answer","text":"二级 RO 加 EDI 打底，再经抛光混床、TOC-UV 与终端超滤精处理，执行电子级水标准。"}},{"@type":"Question","name":"适用哪些行业，进水有什么要求？","acceptedAnswer":{"@type":"Answer","text":"半导体、面板、光伏；进水按你的源水报告核定，硬度或有机物偏高时前置软化与活性炭。"}},{"@type":"Question","name":"和普通工业纯水系统差在哪？","acceptedAnswer":{"@type":"Answer","text":"工业纯水做到 18.2 MΩ·cm 即可交付；UPW 还要控 TOC、颗粒与细菌，末端必须循环供水。"}},{"@type":"Question","name":"陆用系统能做到多大规模？","acceptedAnswer":{"@type":"Answer","text":"50–5,000 t/d，单套上限 10,000 t/d；更大按多套并联，取水与浓水排放一并设计。"}},{"@type":"Question","name":"浓水怎么处理？","acceptedAnswer":{"@type":"Answer","text":"海水回收率 35–50%，一半以上进水变成浓水；需配套排海扩散或再利用方案，排海须过环评。"}},{"@type":"Question","name":"成套厂站交付到哪一步？","acceptedAnswer":{"@type":"Answer","text":"取水—预处理—RO—供水的全流程，含设计与调试；土建及取水构筑物不在范围内，由业主或总包承担。"}},{"@type":"Question","name":"规模与电耗怎么定？","acceptedAnswer":{"@type":"Answer","text":"单套 5,000–10,000 t/d，吨水 ≥4.5 kWh/m³（海水，回收率 35–50%）；超出靠多套并联。"}},{"@type":"Question","name":"源水是自来水，回收率和电耗多少？","acceptedAnswer":{"@type":"Answer","text":"回收率 70–85%，吨水电耗 ≥3.5 kWh/m³；硬度偏高时前置软化，避免 EDI 结垢。"}},{"@type":"Question","name":"后期扩产怎么办？","acceptedAnswer":{"@type":"Answer","text":"模块化配置，加模块扩容不动主体；标准交期 4–6 周出厂。"}},{"@type":"Question","name":"执行什么水质标准？","acceptedAnswer":{"@type":"Answer","text":"按全部火力发电厂的锅炉补给水与化学水标准执行（含 GB/T 12145 等），并按机组压力等级配置一级除盐加混床。"}},{"@type":"Question","name":"为什么不直接用 RO 出水？","acceptedAnswer":{"@type":"Answer","text":"RO 出水仍含微量盐与硅，高压锅炉会结垢、汽轮机积盐，须再经除盐与混床把导电率压到标准以内。"}},{"@type":"Question","name":"目标 SDI 定多少？","acceptedAnswer":{"@type":"Answer","text":"按客户需求或后端超滤膜进水要求设定，通常先满足超滤膜进水，再保护 RO。"}},{"@type":"Question","name":"什么源水必须配？","acceptedAnswer":{"@type":"Answer","text":"高硬度地下水、地表水、中水回用进水；海水取水一般配多介质加超滤。"}},{"@type":"Question","name":"淡化水为什么还要矿化？","acceptedAnswer":{"@type":"Answer","text":"RO 产水矿化度极低、pH 偏酸且无缓冲能力，直接饮用口感差并腐蚀管网；矿化后口感与管材兼容性都回到正常。"}},{"@type":"Question","name":"紫外装在哪一段？","acceptedAnswer":{"@type":"Answer","text":"终端消毒用低压高强紫外；大流量或高剂量场合用中压紫外，剂量按水质与流量核定。"}},{"@type":"Question","name":"回用率能到多少？","acceptedAnswer":{"@type":"Answer","text":"分行业个性化定制，不设统一值：洗砂、漂染的漂洗水回用比例较高，电镀需分质回收。"}},{"@type":"Question","name":"零排放一定要蒸发吗？","acceptedAnswer":{"@type":"Answer","text":"不一定，先用 RO 与浓水再浓缩把水量减下来，最后少量浓水才进蒸发或委外处置。"}},{"@type":"Question","name":"减量能做到多少？","acceptedAnswer":{"@type":"Answer","text":"物料体积减量 30–70%，取决于渗透压与膜通量衰减；海水提浓可作为制盐、提溴、提镁的前置段。"}},{"@type":"Question","name":"和普通 RO 有什么不同？","acceptedAnswer":{"@type":"Answer","text":"高压浓缩膜对结垢与有机物更敏感，前置预处理与清洗策略要求更高，一般先按物料做小试。"}},{"@type":"Question","name":"应急供水能做到多大？","acceptedAnswer":{"@type":"Answer","text":"2–10 t/d，拖车或手提形态，到场接管即出水；超过 10 t/d 改用集装箱式。"}},{"@type":"Question","name":"现场没有稳定电怎么办？","acceptedAnswer":{"@type":"Answer","text":"配发电机或光伏供电，吨水电耗 ≥3.5（苦咸水）或 ≥4.5（海水）kWh/m³；应急可协调优先排产。"}}]}</script>
   </div>
 </section>
 </main>
