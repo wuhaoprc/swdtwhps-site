@@ -7,6 +7,29 @@
 #   Disallow: /admin/
 #   Disallow: /3d/
 #   Sitemap: https://<正式域名>/sitemap.xml
+#
+# 并同时放开生成式检索引擎的抓取（GEO：让 AI 答案能引用本站）：
+#   User-agent: GPTBot
+#   Allow: /
+#
+#   User-agent: OAI-SearchBot
+#   Allow: /
+#
+#   User-agent: ChatGPT-User
+#   Allow: /
+#
+#   User-agent: ClaudeBot
+#   Allow: /
+#
+#   User-agent: PerplexityBot
+#   Allow: /
+#
+#   User-agent: Google-Extended
+#   Allow: /
+#
+#   User-agent: Bytespider
+#   Allow: /
+#
 # 同时删除页面里的 robots meta 与 _headers 中的 X-Robots-Tag。
 # ---------------------------------------------------------------------------
 

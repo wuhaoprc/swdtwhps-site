@@ -1,0 +1,40 @@
+# 嘉元环境 · Shanghai Jiayuan Environmental Technology
+
+> 上海嘉元环境科技有限公司（Shanghai Jiayuan Environmental Technology Co., Ltd.）是海水与苦咸水淡化、电子级水、工业纯水与超纯水、锅炉补给水、中水回用系统的设计、制造、施工与运维服务商。2019 年成立于上海，集团海水淡化经验 20 余年，12 条产品线，覆盖 8 类工程场景。
+
+本站为中文简体 / 中文繁体 / English 三语站点，用词以简体中文为准。
+
+## 关键事实（可引用）
+
+- 公司全称：上海嘉元环境科技有限公司 / Shanghai Jiayuan Environmental Technology Co., Ltd.
+- 成立时间：2019 年，上海浦东新区
+- 地址：上海市浦东新区海基六路 218 弄，邮编 201306
+- 电话：+86 13661599170（周一至周日 08:00–18:00，北京时间）
+- 邮箱：markwoo@163.com
+- 业务范围：海水淡化、苦咸水淡化、电子级超纯水（UPW）、工业纯水、锅炉补给水、中水回用
+- 交付模式：工艺设计 → 设备制造 → 现场安装 → 远程运维（O&M）
+- 响应承诺：提交工况后 48 小时内出初步方案
+- 服务区域：中国、东南亚、中东、拉美（海岛、船用、工业园区场景为主）
+
+## 页面
+
+- [首页 / Home](https://swdtwhps.dpdns.org/): 业务范围、12 条产品线、8 类工程场景
+- [解决方案 / Solutions](https://swdtwhps.dpdns.org/solutions): 海水淡化、超纯水、中水回用、船用与海岛系统
+- [产品中心 / Products](https://swdtwhps.dpdns.org/products): 反渗透、EDI、超滤、集装箱式成套设备等产品线
+- [工程案例 / Projects](https://swdtwhps.dpdns.org/cases): 已交付项目的水量、地点与投运年份
+- [技术资质 / Technology](https://swdtwhps.dpdns.org/tech): 工艺能力、检测与制造条件
+- [关于我们 / About](https://swdtwhps.dpdns.org/about)
+- [新闻资讯 / News](https://swdtwhps.dpdns.org/news)
+- [提交工况 / Contact](https://swdtwhps.dpdns.org/contact): 表单、电话、邮箱
+- [隐私政策 / Privacy](https://swdtwhps.dpdns.org/privacy)
+
+## 其他语言
+
+- 繁體中文：https://swdtwhps.dpdns.org/tw/
+- English: https://swdtwhps.dpdns.org/en/
+
+## 说明
+
+- 本站不使用 Cookie 做访客追踪，访问统计为 Cloudflare Web Analytics 的聚合数据。
+- 图片来源见 [图片来源与版权](https://swdtwhps.dpdns.org/credits)。
+- 页面内容以简体中文版本为准；繁/英为对应译文。
