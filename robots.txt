@@ -1,37 +1,42 @@
-# 临时演示域名期间：全站禁止收录（避免临时域名被索引后分散正式域名权重）
-# ---------------------------------------------------------------------------
-# 正式域名上线时，删除下面的 Disallow: /，改用这一段：
-#   User-agent: *
-#   Allow: /
-#   Disallow: /api/
-#   Disallow: /admin/
-#   Disallow: /3d/
-#   Sitemap: https://<正式域名>/sitemap.xml
-#
-# 并同时放开生成式检索引擎的抓取（GEO：让 AI 答案能引用本站）：
-#   User-agent: GPTBot
-#   Allow: /
-#
-#   User-agent: OAI-SearchBot
-#   Allow: /
-#
-#   User-agent: ChatGPT-User
-#   Allow: /
-#
-#   User-agent: ClaudeBot
-#   Allow: /
-#
-#   User-agent: PerplexityBot
-#   Allow: /
-#
-#   User-agent: Google-Extended
-#   Allow: /
-#
-#   User-agent: Bytespider
-#   Allow: /
-#
-# 同时删除页面里的 robots meta 与 _headers 中的 X-Robots-Tag。
-# ---------------------------------------------------------------------------
+# 嘉元环境 · 上海嘉元环境科技有限公司　站点抓取规则
+# 域名：https://swdtwhps.dpdns.org（当前为临时域名，正式域名上线后整体替换）
 
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /3d/offline.html
+
+# 生成式检索引擎（GEO：让 AI 答案能引用本站）
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://swdtwhps.dpdns.org/sitemap.xml
