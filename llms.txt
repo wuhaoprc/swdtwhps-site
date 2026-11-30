@@ -38,3 +38,30 @@
 - 本站不使用 Cookie 做访客追踪，访问统计为 Cloudflare Web Analytics 的聚合数据。
 - 图片来源见 [图片来源与版权](https://swdtwhps.dpdns.org/credits)。
 - 页面内容以简体中文版本为准；繁/英为对应译文。
+
+## 产品详情页（Products，每页含参数表 + 3 问答）
+
+- [船用海水淡化装置 5–50 t/d](https://swdtwhps.dpdns.org/products/marine-unit)
+- [陆用海水淡化系统 50–5,000 t/d](https://swdtwhps.dpdns.org/products/land-swro)
+- [集装箱式苦咸水淡化 10–500 t/d](https://swdtwhps.dpdns.org/products/container-swro)
+- [成套厂站 EPC 交钥匙](https://swdtwhps.dpdns.org/products/turnkey-plant)
+- [工业 RO + EDI 纯水系统](https://swdtwhps.dpdns.org/products/industrial-ro-edi)
+- [电子级超纯水 18.2 MΩ·cm](https://swdtwhps.dpdns.org/products/upw-system)
+- [锅炉补给水与化学水](https://swdtwhps.dpdns.org/products/power-plant-water)
+- [中水回用与工业废水回用](https://swdtwhps.dpdns.org/products/water-reuse)
+- [软化与过滤预处理](https://swdtwhps.dpdns.org/products/softening-filtration)
+- [紫外与矿化后处理](https://swdtwhps.dpdns.org/products/uv-mineral)
+- [便携应急供水 2–10 t/d](https://swdtwhps.dpdns.org/products/portable-emergency)
+- [液体浓缩与海水提浓](https://swdtwhps.dpdns.org/products/liquid-concentration)
+
+## 场景页（Solutions）
+
+- [海岛与沿海供水](https://swdtwhps.dpdns.org/solutions/island-coastal)
+- [船舶与海上平台](https://swdtwhps.dpdns.org/solutions/marine-ship)
+- [市政与园区供水](https://swdtwhps.dpdns.org/solutions/municipal-water)
+- [油田与偏远营地](https://swdtwhps.dpdns.org/solutions/oilfield-remote)
+- [工业制造用水](https://swdtwhps.dpdns.org/solutions/industrial-manufacturing)
+
+英文版把路径前缀换成 `/en`，繁体版换成 `/tw`；三语同一套参数，以简体中文为准。
+
+Sitemap: https://swdtwhps.dpdns.org/sitemap.xml
