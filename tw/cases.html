@@ -400,12 +400,13 @@ body.is-home .top-phone{display:none}
 }
 </style>
 <style>
-/* 语言切换 */
-.lang{display:inline-flex;align-items:center;gap:4px}
-.lang a{display:inline-block;padding:5px 8px;font-size:12px;line-height:1;letter-spacing:.02em;
-  color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:3px;background:#fff}
-.lang a:hover{color:var(--ink);border-color:#cbd6df}
-.lang a.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+/* 语言切换（下拉，避免英文页露出中文） */
+.lang{display:inline-flex;align-items:center}
+.langsel{appearance:none;-webkit-appearance:none;padding:5px 26px 5px 9px;font-size:12px;line-height:1.2;
+  color:var(--ink);border:1px solid var(--line);border-radius:3px;background:#fff;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,#7C93A3 50%),linear-gradient(135deg,#7C93A3 50%,transparent 50%);
+  background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.langsel:hover{border-color:#cbd6df}
 .d-lang{margin-right:10px}
 .m-lang{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:900px){.d-lang{display:none}}
@@ -437,10 +438,12 @@ body.is-home .top-phone{display:none}
       <a href="/tw/about" data-nav="about">關於嘉元</a>
       <a href="/tw/news" data-nav="news">新聞資訊</a>
     </nav>
-    <div class="lang d-lang" role="group" aria-label="Language">
-        <a href="/cases" hreflang="zh-Hans" title="简体中文">簡</a>
-        <a href="/tw/cases" class="on" hreflang="zh-Hant" title="繁體中文">繁</a>
-        <a href="/en/cases" hreflang="en" title="English">EN</a>
+    <div class="lang d-lang">
+        <select class="langsel" aria-label="Language" onchange="location.href=this.value">
+          <option value="/cases">簡體中文</option>
+          <option value="/tw/cases" selected>繁體中文</option>
+          <option value="/en/cases">English</option>
+        </select>
       </div>
       <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/tw/contact">提交工況</a>
@@ -448,10 +451,12 @@ body.is-home .top-phone{display:none}
     </div>
   </div>
   <div class="drawer-nav" id="drawerNav">
-    <div class="lang m-lang" role="group" aria-label="Language">
-      <a href="/cases" hreflang="zh-Hans" title="简体中文">簡</a>
-      <a href="/tw/cases" class="on" hreflang="zh-Hant" title="繁體中文">繁</a>
-      <a href="/en/cases" hreflang="en" title="English">EN</a>
+    <div class="lang m-lang">
+      <select class="langsel" aria-label="Language" onchange="location.href=this.value">
+        <option value="/cases">簡體中文</option>
+          <option value="/tw/cases" selected>繁體中文</option>
+          <option value="/en/cases">English</option>
+      </select>
     </div>
     <a href="/tw/solutions">解決方案</a>
     <a href="/tw/products">產品中心</a>
@@ -474,6 +479,7 @@ body.is-home .top-phone{display:none}
     </div>
   </div>
   <div class="wrap" style="padding-top:64px;padding-bottom:92px">
+    <p style="font-size:12px;color:#7C93A3;line-height:1.7;margin:0 0 16px">註：工程照片取自集團官網與媒體報道，圖內中文水印與廠名爲原圖自帶，非本站添加。</p>
     <div class="cgrid">
       <button class="ccard" data-case="c1"><div class="ph"><img src="/assets/img/case-polar.webp?v=3" alt="「中山大學極地」號在渤海遼東灣冰區試航" loading="lazy"></div><div class="body"><div class="meta">船用 · 海水淡化</div><h3>「中山大學極地」號破冰船</h3><p>高校首艘破冰船裝配「江河海」牌造水機，隨船渤海試航。</p><div class="tagline"><span>船用造水機</span><span class="src">圖：南方日報 · 侵刪</span></div></div></button>
       <button class="ccard" data-case="c2"><div class="ph"><img src="/assets/img/case-tarim.webp?v=3" alt="深地塔科 1 井現場儲水與淡化裝置" loading="lazy"></div><div class="body"><div class="meta">苦鹹水 · 無人值守</div><h3>中石油塔裏木 · 深地塔科 1 井</h3><p>高鹽度集裝箱式苦鹹水淡化，遠程控制、無人值守全自動運行。</p><div class="tagline"><span>集裝箱式 RO</span><span class="src">圖：江河海官網</span></div></div></button>
