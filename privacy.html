@@ -6,6 +6,10 @@
 <title>隐私政策 · 嘉元环境</title>
 <meta name="description" content="说明本站收集哪些信息、为什么收集、保存多久，以及查阅、更正、删除的方式。">
 <meta name="theme-color" content="#071A2B">
+<link rel="alternate" hreflang="zh-Hans" href="https://swdtwhps.dpdns.org/privacy">
+<link rel="alternate" hreflang="zh-Hant" href="https://swdtwhps.dpdns.org/tw/privacy">
+<link rel="alternate" hreflang="en" href="https://swdtwhps.dpdns.org/en/privacy">
+<link rel="alternate" hreflang="x-default" href="https://swdtwhps.dpdns.org/privacy">
 <link rel="canonical" href="https://swdtwhps.dpdns.org/privacy">
 <meta property="og:url" content="https://swdtwhps.dpdns.org/privacy">
 <meta property="og:image" content="https://swdtwhps.dpdns.org/assets/img/ph-about.webp">
@@ -395,6 +399,18 @@ body.is-home .top-phone{display:none}
   body.is-home .hero .stats{gap:clamp(10px,1.8vh,18px) 0}
 }
 </style>
+<style>
+/* 语言切换 */
+.lang{display:inline-flex;align-items:center;gap:4px}
+.lang a{display:inline-block;padding:5px 8px;font-size:12px;line-height:1;letter-spacing:.02em;
+  color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:3px;background:#fff}
+.lang a:hover{color:var(--ink);border-color:#cbd6df}
+.lang a.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.d-lang{margin-right:10px}
+.m-lang{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.d-lang{display:none}}
+@media(min-width:901px){.m-lang{display:none}}
+</style>
 </head>
 <body>
 <script>document.body.className=((location.pathname==='/'||/\/index\.html$/.test(location.pathname))?'is-home':'');if(location.hash&&location.hash.indexOf('#/')===0){var n=location.hash.slice(2).split('?')[0]||'home';var ok=['home','solutions','products','cases','tech','about','news','contact','privacy','credits'];if(ok.indexOf(n)>-1){location.replace(n==='home'?'/':'/'+n);}}</script>
@@ -421,12 +437,22 @@ body.is-home .top-phone{display:none}
       <a href="/about" data-nav="about">关于嘉元</a>
       <a href="/news" data-nav="news">新闻资讯</a>
     </nav>
-    <div class="nav-cta">
+    <div class="lang d-lang" role="group" aria-label="Language">
+        <a href="/privacy" class="on" hreflang="zh-Hans" title="简体中文">简</a>
+        <a href="/tw/privacy" hreflang="zh-Hant" title="繁體中文">繁</a>
+        <a href="/en/privacy" hreflang="en" title="English">EN</a>
+      </div>
+      <div class="nav-cta">
       <a class="btn btn-primary btn-sm" href="/contact">提交工况</a>
       <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="drawer-nav" id="drawerNav">
+    <div class="lang m-lang" role="group" aria-label="Language">
+      <a href="/privacy" class="on" hreflang="zh-Hans" title="简体中文">简</a>
+      <a href="/tw/privacy" hreflang="zh-Hant" title="繁體中文">繁</a>
+      <a href="/en/privacy" hreflang="en" title="English">EN</a>
+    </div>
     <a href="/solutions">解决方案</a>
     <a href="/products">产品中心</a>
     <a href="/cases">工程案例</a>
